@@ -225,6 +225,9 @@ function convertBlocks(tokens: Token[], where: string, idPrefix: string, lenient
       case "hr":
         out.push({ t: "hr" });
         break;
+      case "html":
+        // the README's GitHub-only button markup
+        break;
       default:
         if (lenient) out.push({ t: "p", c: [{ t: "text", v: tok.raw }] });
         else throw new ContentError(`Unsupported block token "${tok.type}" in ${where}`);

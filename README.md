@@ -1,13 +1,13 @@
 # CCNA 200-301 v2.0 – Study Notes and Interactive Portal
 
-[![Exam](https://img.shields.io/badge/Cisco-CCNA%20200--301-1BA0D7?logo=cisco&logoColor=white)](https://learningnetwork.cisco.com/s/ccna-v2-exam-topics)
-[![Blueprint](https://img.shields.io/badge/blueprint-v2.0%20(from%203%20Feb%202027)-0B6BCB)](https://learningnetwork.cisco.com/s/ccna-v2-exam-topics)
-[![v1.1 bridge](https://img.shields.io/badge/v1.1-bridge%20included-F5B454)](98-v1.1-bridge.md)
-[![Built with](https://img.shields.io/badge/built%20with-React%20·%20TypeScript%20·%20Vite-5FE0A4)](portal)
+[![Exam](https://img.shields.io/badge/exam-CCNA%20200--301-263a58?style=flat-square)](https://learningnetwork.cisco.com/s/ccna-v2-exam-topics)
+[![Blueprint](https://img.shields.io/badge/blueprint-v2.0-263a58?style=flat-square)](https://learningnetwork.cisco.com/s/ccna-v2-exam-topics)
+[![v1.1 bridge](https://img.shields.io/badge/v1.1-bridge%20included-263a58?style=flat-square)](98-v1.1-bridge.md)
+[![Stack](https://img.shields.io/badge/stack-React%20·%20TypeScript%20·%20Vite-263a58?style=flat-square)](portal)
 
 **Compass** is a free, open study kit for the Cisco CCNA exam: concise domain-wise notes written to the new **v2.0 blueprint**, and an interactive study portal generated from them, with a simulated IOS config lab, a subnetting trainer, exam-style drills, original practice papers and an AI study assistant.
 
-**Live portal:** [notevenishan.github.io/CCNA_200-301](https://notevenishan.github.io/CCNA_200-301/) 
+<a href="https://notevenishan.github.io/CCNA_200-301/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/open-portal-dark.svg"><img src="docs/open-portal-light.svg" alt="Open the study portal" height="44"></picture></a>
 
 ## Highlights
 
