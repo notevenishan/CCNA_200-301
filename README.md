@@ -7,7 +7,7 @@
 
 **Compass** is a free, open study kit for the Cisco CCNA exam: concise domain-wise notes written to the new **v2.0 blueprint**, and an interactive study portal generated from them, with a simulated IOS config lab, a subnetting trainer, exam-style drills, original practice papers and an AI study assistant.
 
-**Live portal:** [wwwin-github.cisco.com/pages/ikataria/CCNA_200-301](https://wwwin-github.cisco.com/pages/ikataria/CCNA_200-301/) (Cisco internal) · [notevenishan.github.io/CCNA_200-301](https://notevenishan.github.io/CCNA_200-301/) (public)
+**Live portal:** [notevenishan.github.io/CCNA_200-301](https://notevenishan.github.io/CCNA_200-301/) 
 
 ## Highlights
 
