@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Build the portal and publish dist/ to the gh-pages branch of the origin remote.
+# Build the portal and publish dist/ to the gh-pages branch of every git remote (Cisco GitHub and github.com).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-REMOTE_URL="$(git remote get-url origin)"
+REMOTES=()
+while read -r name; do REMOTES+=("$name|$(git remote get-url "$name")"); done < <(git remote)
+SHA="$(git rev-parse --short HEAD)"
 
 npm run build
 
@@ -15,6 +17,8 @@ touch "$STAGE/.nojekyll"
 cd "$STAGE"
 git init -q -b gh-pages
 git add -A
-git commit -q -m "Deploy study portal from $(git -C "$OLDPWD" rev-parse --short HEAD)"
-git push -q --force "$REMOTE_URL" gh-pages
-echo "Published to gh-pages."
+git commit -q -m "Deploy study portal from $SHA"
+for r in "${REMOTES[@]}"; do
+  git push -q --force "${r#*|}" gh-pages
+  echo "Published to gh-pages on ${r%%|*}."
+done

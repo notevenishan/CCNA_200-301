@@ -164,6 +164,9 @@ function convertInline(tokens: Token[] | undefined, where: string, lenient = fal
       case "br":
         out.push({ t: "br" });
         break;
+      case "image":
+        // the portal renders no images (README badges are for GitHub only)
+        break;
       default:
         if (lenient) out.push({ t: "text", v: tok.raw });
         else throw new ContentError(`Unsupported inline token "${tok.type}" in ${where}`);

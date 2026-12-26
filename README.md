@@ -1,19 +1,25 @@
-# CCNA (200-301 v2.0) – Simplified Study Notes
+# CCNA 200-301 v2.0 – Study Notes and Interactive Portal
 
-Concise, domain-wise study notes for the Cisco CCNA exam, written to the **v2.0 blueprint** (first test date 3 February 2027), plus an interactive study portal built from them. The portal has a chapter reader with readiness tracking, a simulated IOS config lab, a subnetting trainer, exam-style drills (flash cards, fill-in-the-blank, drag-and-drop, exhibit reading), original practice papers with a timed mock exam, a last-day cram sheet, and an assistant that answers questions from the notes.
+[![Exam](https://img.shields.io/badge/Cisco-CCNA%20200--301-1BA0D7?logo=cisco&logoColor=white)](https://learningnetwork.cisco.com/s/ccna-v2-exam-topics)
+[![Blueprint](https://img.shields.io/badge/blueprint-v2.0%20(from%203%20Feb%202027)-0B6BCB)](https://learningnetwork.cisco.com/s/ccna-v2-exam-topics)
+[![v1.1 bridge](https://img.shields.io/badge/v1.1-bridge%20included-F5B454)](98-v1.1-bridge.md)
+[![Built with](https://img.shields.io/badge/built%20with-React%20·%20TypeScript%20·%20Vite-5FE0A4)](portal)
 
-**[Open the study portal →](https://wwwin-github.cisco.com/pages/ikataria/CCNA_200-301/)**
+**Compass** is a free, open study kit for the Cisco CCNA exam: concise domain-wise notes written to the new **v2.0 blueprint**, and an interactive study portal generated from them, with a simulated IOS config lab, a subnetting trainer, exam-style drills, original practice papers and an AI study assistant.
 
-These notes are built from:
+**Live portal:** [wwwin-github.cisco.com/pages/ikataria/CCNA_200-301](https://wwwin-github.cisco.com/pages/ikataria/CCNA_200-301/) (Cisco internal) · [notevenishan.github.io/CCNA_200-301](https://notevenishan.github.io/CCNA_200-301/) (public)
 
-- The official exam topics, [200-301 CCNA v2.0](https://learningnetwork.cisco.com/s/ccna-v2-exam-topics), and for the bridge page [200-301 CCNA v1.1](https://learningnetwork.cisco.com/s/ccna-exam-topics).
-- Cisco's announcement of the v2.0 blueprint (May 2026), the Cisco exam page, Cisco IOS XE configuration guides, and independent v1.1-to-v2.0 comparisons.
+## Highlights
 
-Each domain file has the same layout:
-
-1. **Core notes**: the simplified theory, one section per official objective, numbered exactly as Cisco numbers them.
-2. **Exam patterns**: how each topic is usually asked, and the answer to pick. These become the flash cards.
-3. **Exam traps**: the mistakes that cost marks.
+| Feature | What you get |
+| --- | --- |
+| **Chapter notes** | Five domains, one section per official v2.0 objective, numbered exactly as Cisco numbers them, with readiness tracking weighted by exam percentage |
+| **Config lab** | A simulated IOS XE terminal with real modes, abbreviations, Tab expansion and a live running-config. Sixteen labs tick off tasks as you type: SSH, VLANs, trunks, LACP, SVIs, Rapid PVST+, static routes, OSPFv2/v3, HSRP, DHCP, NAT/PAT, ACLs, Layer 2 security, AAA, syslog/SNMPv3/SCP |
+| **Subnetting trainer** | Unlimited generated questions (network, broadcast, host range, masks for N hosts, valid hosts, EUI-64) with worked answers, streaks and per-skill accuracy |
+| **Exam-style drills** | Flash cards for every exam pattern, fill-in-the-blank IOS snippets, drag-and-drop sets and exhibit-first troubleshooting questions |
+| **Practice papers** | 205 original questions with explanations, practice by domain, a 60-question mock weighted like v2.0 against a 75-minute clock, and a retry list |
+| **AI assistant** | Answers from the notes with section citations, subnet and EUI-64 maths, quizzes on any topic, and navigation to any chapter, drill or lab. Works offline; optionally connect an OpenAI-compatible or Anthropic model with your own key |
+| **Review tools** | Last-day cram sheet, a 4-week study plan, quick-reference drawer and instant search across every table |
 
 ## Exam facts
 
@@ -30,7 +36,7 @@ Each domain file has the same layout:
 
 ## Domains and weights
 
-| # | Domain | Weight | Notes file |
+| # | Domain | Weight | Notes |
 | --- | --- | --- | --- |
 | 1 | Network Infrastructure and Connectivity | **25%** | [01-network-infrastructure-and-connectivity.md](01-network-infrastructure-and-connectivity.md) |
 | 2 | Switching and Network Access | **25%** | [02-switching-and-network-access.md](02-switching-and-network-access.md) |
@@ -39,6 +45,12 @@ Each domain file has the same layout:
 | 5 | AI, and Network Operations and Management | 10% | [05-ai-and-network-operations.md](05-ai-and-network-operations.md) |
 | – | Topics tested only on v1.1 | – | [98-v1.1-bridge.md](98-v1.1-bridge.md) |
 | – | Last-day revision | – | [99-last-day-cheat-sheet.md](99-last-day-cheat-sheet.md) |
+
+Each domain file has the same layout:
+
+1. **Core notes**: the simplified theory, one section per official objective, with working IOS configs and real `show` output.
+2. **Exam patterns**: how each topic is usually asked, and the answer to pick. These become the flash cards.
+3. **Exam traps**: the mistakes that cost marks.
 
 ## What changed from v1.1
 
@@ -70,3 +82,44 @@ Sitting before 3 February 2027? Study the five chapters, then the [v1.1 bridge](
 - **Subnet on autopilot.** Write the block-size table (128, 64, 32, 16, 8, 4) on the whiteboard at the start.
 - **Multi-select** questions tell you how many to pick. Rule out the wrong options first.
 - **Verify AI output** against the evidence: if a recommended change would replace a VLAN list, remove a protection or end in an implicit deny, it is wrong.
+
+## Run the portal locally
+
+Requires Node.js 22 or later.
+
+```bash
+git clone https://github.com/notevenishan/CCNA_200-301.git
+cd CCNA_200-301/portal
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # content audit + typecheck + static build in dist/
+```
+
+The build fails if any heading, table row or list item in the notes is dropped, if an official objective or a required table is missing, if any drill or question links to a section that does not exist, if an answer key is malformed, or if any config lab cannot be completed from its own hints. See [portal/README.md](portal/README.md) for the architecture, keyboard shortcuts and deployment.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `01-…` to `05-…` | Domain notes (the source of the portal's chapters, flash cards and drag-and-drop sets) |
+| `98-v1.1-bridge.md` | Topics tested only on v1.1 |
+| `99-last-day-cheat-sheet.md` | Cram sheet |
+| `portal/` | The React + TypeScript + Vite study portal |
+| `portal/src/data/papers/` | Practice-paper questions, one file per domain |
+| `portal/src/data/labs.ts`, `portal/src/lib/ios.ts` | Config labs and the IOS CLI simulator |
+
+## Sources
+
+- Cisco: [200-301 CCNA v2.0 exam topics](https://learningnetwork.cisco.com/s/ccna-v2-exam-topics), [v1.1 exam topics](https://learningnetwork.cisco.com/s/ccna-exam-topics), the [CCNA exam page](https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html) and the May 2026 announcement of the v2.0 blueprint.
+- Cisco IOS XE configuration guides for command syntax and defaults.
+- Independent v1.1-to-v2.0 comparisons and exam-format reports, cross-checked against the official topic lists.
+
+All notes, labs and practice questions are original. No exam dumps or copyrighted question banks are used.
+
+## Disclaimer
+
+This is an independent study resource. It is not affiliated with, endorsed by or sponsored by Cisco Systems, Inc. Cisco, CCNA and Cisco IOS are trademarks of Cisco Systems, Inc. Exam details can change; always confirm against Cisco's official exam topics before you book.
+
+## Author
+
+Made by **Ishan Kataria**. Sister project: [CCNA Automation (200-901) study portal](https://wwwin-github.cisco.com/ikataria/CCNA_200-901).
