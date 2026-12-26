@@ -122,4 +122,4 @@ This is an independent study resource. It is not affiliated with, endorsed by or
 
 ## Author
 
-Made by **Ishan Kataria**. Sister project: [CCNA Automation (200-901) study portal](https://wwwin-github.cisco.com/ikataria/CCNA_200-901).
+Made by **Ishan Kataria**. Sister project: [CCNA Automation (200-901) study portal](https://github.com/notevenishan/CCNA_200-901).
