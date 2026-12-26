@@ -17,7 +17,7 @@ Port        Vlans allowed and active in management domain
 Gi1/0/24    1,10,20,99
 
 Port        Vlans in spanning tree forwarding state and not pruned
-Gi1/0/24    1,10,20,99
+Gi1/0/24    10,20
 
 SW1#
 %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/24 (99), with SW2 GigabitEthernet1/0/24 (1).`,
@@ -30,7 +30,7 @@ SW1#
     ],
     answer: 2,
     explain:
-      "The trunk is up (`trunking`) and allows all VLANs, but CDP reports native VLAN 99 locally and 1 on SW2. Untagged frames would leak between VLANs 99 and 1 until both sides use the same native VLAN.",
+      "The trunk is up (`trunking`) and allows all VLANs, but CDP reports native VLAN 99 locally and 1 on SW2. Rapid PVST+ blocks the mismatched VLANs 1 and 99 on the port (PVID inconsistent), so they are missing from the forwarding list until both sides use the same native VLAN.",
   }),
   single({
     section: "d2-2-1",

@@ -31,7 +31,7 @@ L        203.0.113.2/32 is directly connected, GigabitEthernet0/0/0`,
     options: ["10.0.12.2", "10.0.13.2", "10.0.14.2", "203.0.113.1"],
     answer: 2,
     explain:
-      "Three routes contain 10.2.2.9, and the router always uses the longest match: 10.2.2.0/25 (10.2.2.0–127) via EIGRP to 10.0.14.2. AD only decides between routes for the same prefix length, so the static /24's lower AD does not matter.",
+      "Four routes contain 10.2.2.9 (counting the default), and the router always uses the longest match: 10.2.2.0/25 (10.2.2.0–127) via EIGRP to 10.0.14.2. AD only decides between routes for the same prefix length, so the static /24's lower AD does not matter.",
   }),
   single({
     section: "d3-3-1",

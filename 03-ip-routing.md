@@ -40,7 +40,7 @@ How to read it:
 - **`C`** is the connected subnet of an up/up interface. **`L`** is the **local /32** for the router's own interface address (traffic *to* the router).
 - **`S*`** is a static default route. The `*` marks a **candidate default**. **Gateway of last resort** shows the default the router is using; "Gateway of last resort is not set" means unmatched packets are **dropped** (ICMP unreachable back to the source).
 - **`0.0.0.0/0`** (IPv4) and **`::/0`** (IPv6) match every destination, but they are the **shortest** possible prefix, so they win only when nothing else matches.
-- The unindented **header line** (`10.0.0.0/8 is variably subnetted, 8 subnets, 4 masks`) is the classful network with a count of its subnets and different masks. It is not a route.
+- The **header line** with no route code (`10.0.0.0/8 is variably subnetted, 8 subnets, 4 masks`) is the classful network with a count of its subnets and different masks. It is not a route.
 - Two `via` lines under one prefix with the **same [AD/metric]** = **equal-cost multipath (ECMP)**. OSPF installs up to **4** equal paths by default (`maximum-paths`).
 
 | Route source | Code | AD |
@@ -74,7 +74,7 @@ Worked examples with the table above:
 | 10.1.7.1 | /16, /0 | `S 10.1.0.0/16` via 10.0.13.2 | /16 is longer than /0 |
 | 10.2.0.50 | /24, /0 | `O 10.2.0.0/24` via 10.0.13.2 and 10.0.12.2 | Two equal-cost paths: ECMP |
 | 10.3.0.1 | /0 only | `S* 0.0.0.0/0` via 203.0.113.1 | Only the default matches |
-| 10.0.12.1 | `L` /32 | Delivered to R1 itself | Local route for its own address |
+| 10.0.12.1 | `L` /32, `C` /30, /0 | Delivered to R1 itself | Local /32 route for its own address is the longest match |
 
 If R1 were also given `ip route 10.1.1.0 255.255.255.0 10.0.13.2`, that static /24 (AD 1) would **replace** the OSPF /24 (AD 110) in the table, because now both offer the **same prefix**. Use `show ip route ADDRESS` to see which entry a destination hits:
 

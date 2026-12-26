@@ -336,7 +336,7 @@ On Windows, `Resolve-DnsName www.example.com -Type AAAA` (PowerShell), `ipconfig
 
 - **IKEv1 phase 1** builds the **ISAKMP (IKE) SA**: peers agree on encryption, hash, authentication (pre-shared key or certificates), **Diffie-Hellman** group and lifetime, and authenticate each other (main mode, or aggressive mode). **Phase 2** (quick mode) builds the **IPsec SAs** (one per direction) using a transform set such as ESP with AES and SHA.
 - **IKEv2** does the same in fewer messages (IKE_SA_INIT and IKE_AUTH), with built-in NAT traversal and dead peer detection, and supports EAP for remote access.
-- **ESP** provides **confidentiality** (encryption), integrity, origin authentication and anti-replay. **AH** provides integrity and authentication **without encryption**, and it **breaks through NAT** because it protects the IP header.
+- **ESP** provides **confidentiality** (encryption), integrity, origin authentication and anti-replay. **AH** provides integrity and authentication **without encryption**, and it **fails through NAT** because it protects the IP header that NAT rewrites.
 - **NAT-T**: when NAT is detected, ESP is wrapped in **UDP 4500**.
 - **Crypto map vs VTI**: a crypto map is applied to a physical interface and an ACL selects the "interesting" traffic; a **virtual tunnel interface** (`tunnel mode ipsec ipv4`) is a routable interface, so traffic is sent into it by routing.
 - **GRE over IPsec**: classic IPsec carries only unicast IP, so routing protocols and multicast (OSPF hellos) ride inside **GRE**, and IPsec encrypts the GRE packets.

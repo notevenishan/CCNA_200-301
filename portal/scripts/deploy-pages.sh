@@ -18,7 +18,13 @@ cd "$STAGE"
 git init -q -b gh-pages
 git add -A
 git commit -q -m "Deploy study portal from $SHA"
+failed=0
 for r in "${REMOTES[@]}"; do
-  git push -q --force "${r#*|}" gh-pages
-  echo "Published to gh-pages on ${r%%|*}."
+  if GIT_TERMINAL_PROMPT=0 git push -q --force "${r#*|}" gh-pages; then
+    echo "Published to gh-pages on ${r%%|*}."
+  else
+    echo "Could not publish to ${r%%|*} (check credentials)." >&2
+    failed=1
+  fi
 done
+exit $failed

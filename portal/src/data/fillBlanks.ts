@@ -84,7 +84,7 @@ SW1(config-if)# switchport [[2]] vlan 110
 SW1(config-if)# spanning-tree [[3]]`,
     answers: ["access", "access", "voice", "portfast"],
     distractors: ["trunk", "native", "data", "bpdufilter", "dynamic auto"],
-    explain: "A phone port stays an access port: the data VLAN is untagged and the voice VLAN is tagged via CDP/LLDP-MED. PortFast skips listening/learning on edge ports.",
+    explain: "A phone port stays an access port: the data VLAN is untagged and the voice VLAN is tagged via CDP/LLDP-MED. PortFast moves an edge port straight to forwarding.",
   },
   {
     id: "fb-trunk",
@@ -160,7 +160,7 @@ DSW1(config-if)# [[2]]`,
 R1(config)# ip route 0.0.0.0 0.0.0.0 198.51.100.1 [[1]]
 R1(config)# ip route 192.0.2.50 [[2]] 198.51.100.1`,
     answers: ["0.0.0.0", "250", "255.255.255.255"],
-    distractors: ["255.255.255.0", "1", "0", "0.0.0.255", "110"],
+    distractors: ["255.255.255.0", "1", "0", "0.0.0.255", "permanent"],
     explain: "A floating static has a higher administrative distance than the primary (static default is 1), so it only enters the routing table when the primary disappears. A host route uses a /32 mask.",
   },
   {
@@ -183,7 +183,7 @@ R1(config-router)# [[3]] g0/1`,
     domain: 3,
     sectionId: "d3-3-3",
     title: "OSPF interface settings",
-    prompt: "Enable OSPF directly on the interface, remove the DR/BDR election on this point-to-point Ethernet link, and keep the other router from ever becoming DR on the LAN.",
+    prompt: "Enable OSPF directly on the interface, remove the DR/BDR election on this point-to-point Ethernet link, and give R1 the highest possible priority so it is preferred as DR on the LAN.",
     lang: "ios",
     template: `R1(config)# interface g0/0
 R1(config-if)# ip ospf 1 [[0]] 0
@@ -229,7 +229,7 @@ R1(config-if)# standby 1 [[2]]`,
     domain: 4,
     sectionId: "d4-4-1",
     title: "SSH-only management",
-    prompt: "Complete the prerequisites and lock the VTY lines to SSH with local logins.",
+    prompt: "Complete the prerequisites, store the admin password as a hash, and lock the VTY lines to SSH with local logins.",
     lang: "ios",
     template: `R1(config)# ip domain name corp.example
 R1(config)# crypto key generate [[0]] modulus 2048
@@ -254,7 +254,7 @@ R1(config-radius-server)# address ipv4 10.9.9.30 auth-port [[1]] acct-port 1813
 R1(config-radius-server)# key R4diusKey
 R1(config)# aaa authentication login default group [[2]] [[3]]`,
     answers: ["new-model", "1812", "radius", "local"],
-    distractors: ["enable", "49", "1645", "tacacs+", "none"],
+    distractors: ["enable", "49", "1646", "tacacs+", "none"],
     explain: "Method lists are tried in order, and the next method is used only on an error (server unreachable), never after a rejected password. RADIUS uses UDP 1812/1813; TACACS+ uses TCP 49.",
   },
   {
@@ -262,14 +262,14 @@ R1(config)# aaa authentication login default group [[2]] [[3]]`,
     domain: 4,
     sectionId: "d4-4-2",
     title: "Secure file transfer with SCP",
-    prompt: "Turn on the SCP server, then push a new image to flash from a workstation and confirm it is intact.",
+    prompt: "Turn on the SCP server, then copy a new image into flash from the workstation 10.9.9.40 over SCP and confirm it is intact.",
     lang: "ios",
     template: `R1(config)# ip scp server [[0]]
 R1# copy [[1]]//admin@10.9.9.40/c8000-universalk9.17.12.04.SPA.bin flash:
 R1# [[2]] /md5 flash:c8000-universalk9.17.12.04.SPA.bin`,
     answers: ["enable", "scp:", "verify"],
     distractors: ["start", "tftp:", "ftp:", "check", "show"],
-    explain: "SCP rides on SSH, so SSH and an authorized privilege-15 user are prerequisites. `verify /md5` compares the hash with the one Cisco publishes.",
+    explain: "`ip scp server enable` lets workstations push files to the router (it also needs SSH and an authorized privilege-15 user). `copy scp://` makes the router an SCP client that pulls the file. `verify /md5` compares the hash with the one Cisco publishes.",
   },
   {
     id: "fb-pat",
@@ -310,7 +310,7 @@ R1(config-if)# ip access-group SERVER-IN in`,
     domain: 4,
     sectionId: "d4-4-7",
     title: "DHCP snooping, DAI and port security",
-    prompt: "Protect VLAN 10. The uplink Gi1/0/48 leads to the real DHCP server.",
+    prompt: "Protect VLAN 10. The uplink Gi1/0/48 leads to the real DHCP server. Port-security violations on Gi1/0/5 must be dropped and logged without disabling the port.",
     lang: "ios",
     template: `SW1(config)# ip dhcp snooping
 SW1(config)# ip dhcp snooping vlan 10

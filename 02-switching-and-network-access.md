@@ -69,7 +69,7 @@ Po1         10,99
 | Allowed and active | VLAN **not created on this switch** (VLAN 30 above) |
 | Forwarding and not pruned | **STP blocks it** on that port (VLAN 20 on Po1), or VTP pruned it |
 
-A **native VLAN mismatch** leaves the trunk up. CDP logs it, Rapid PVST+ blocks the affected VLANs (`*PVID_Inc`), and untagged frames leak between the two native VLANs.
+A **native VLAN mismatch** leaves the trunk up. CDP logs it and Rapid PVST+ blocks both native VLANs on the port (`*PVID_Inc`). Without that protection (for example with STP disabled), untagged frames would leak between the two native VLANs.
 
 ```ios
 %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/24 (99), with SW2 GigabitEthernet1/0/24 (1).
@@ -215,10 +215,10 @@ Gi1/0/1   auto   off        0.0     n/a                 n/a   30.0
 Gi1/0/5   auto   on         7.0     Ieee PD             2     30.0
 Gi1/0/6   auto   on         30.0    Ieee PD             4     30.0
 Gi1/0/8   static on         30.0    Ieee PD             0     30.0
-Gi1/0/9   never  off        0.0     n/a                 n/a   30.0
+Gi1/0/9   off    off        0.0     n/a                 n/a   30.0
 ```
 
-`auto` + `off` means no PD detected. A PD needing more than the port or switch budget is refused (`Oper` shows `power-deny` or `faulty`).
+`auto` + `off` means no PD detected; Admin `off` means `power inline never`. A PD needing more than the port or switch budget is refused (`Oper` shows `power-deny` or `faulty`).
 
 ### Access points, virtualized hosts and appliances (2.2.b, 2.2.d, 2.2.e)
 

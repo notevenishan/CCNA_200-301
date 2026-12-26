@@ -336,18 +336,18 @@ Port        Vlans allowed and active in management domain
 Gi1/0/24    10,20,99
 
 Port        Vlans in spanning tree forwarding state and not pruned
-Gi1/0/24    10,20,99`,
+Gi1/0/24    10,20`,
     question: "Which two statements are true? (Choose two.)",
     options: [
       "SW1 uses native VLAN 99 on Gi1/0/24 and SW2 uses native VLAN 1",
       "The trunk stays down until the native VLANs match",
-      "Untagged frames sent from VLAN 99 on SW1 arrive in VLAN 1 on SW2",
+      "Spanning tree has blocked VLAN 99 on Gi1/0/24 because of the mismatch",
       "Tagged traffic for VLANs 10 and 20 is dropped",
       "CDP must be disabled to clear the message",
     ],
     correct: [0, 2],
     explain:
-      "The CDP message lists each side's native VLAN in brackets. The trunk still forms and tagged VLANs pass, but untagged native traffic leaks between VLAN 99 and VLAN 1. Fix it by setting the same native VLAN on both ends.",
+      "The CDP message lists each side's native VLAN in brackets. The trunk still forms and tagged VLANs 10 and 20 pass, but Rapid PVST+ blocks the mismatched native VLAN on the port (PVID inconsistent), so 99 is missing from the forwarding list. Without that protection, untagged frames would leak between VLAN 99 and VLAN 1; set the same native VLAN on both ends.",
   },
   {
     id: "ex-voice-vlan-missing",
@@ -446,7 +446,7 @@ Success rate is 0 percent (0/5)`,
     kind: "syslog",
     lang: "ios",
     exhibit: `SW1#
-*Dec 26 10:02:41.115: %SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port Gi1/0/12 with BPDU Guard enabled. Disabling port.
+*Dec 26 10:02:41.115: %SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port GigabitEthernet1/0/12 with BPDU Guard enabled. Disabling port.
 *Dec 26 10:02:41.116: %PM-4-ERR_DISABLE: bpduguard error detected on Gi1/0/12, putting Gi1/0/12 in err-disable state
 *Dec 26 10:02:42.119: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/12, changed state to down
 *Dec 26 10:02:43.115: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/12, changed state to down
@@ -529,17 +529,17 @@ L        10.0.13.1/32 is directly connected, GigabitEthernet0/0/2
 C        10.0.14.0/30 is directly connected, GigabitEthernet0/0/3
 L        10.0.14.1/32 is directly connected, GigabitEthernet0/0/3
 O        10.1.0.0/16 [110/3] via 10.0.12.2, 00:12:44, GigabitEthernet0/0/1
-O        10.1.5.0/24 [110/2] via 10.0.13.3, 00:12:44, GigabitEthernet0/0/2
-S        10.1.5.128/26 [1/0] via 10.0.14.4
-O        10.1.5.192/26 [110/2] via 10.0.13.3, 00:12:44, GigabitEthernet0/0/2
+O        10.1.5.0/24 [110/2] via 10.0.13.2, 00:12:44, GigabitEthernet0/0/2
+S        10.1.5.128/26 [1/0] via 10.0.14.2
+O        10.1.5.192/26 [110/2] via 10.0.13.2, 00:12:44, GigabitEthernet0/0/2
       203.0.113.0/24 is variably subnetted, 2 subnets, 2 masks
 C        203.0.113.0/30 is directly connected, GigabitEthernet0/0/0
 L        203.0.113.2/32 is directly connected, GigabitEthernet0/0/0`,
     question: "Which next hop does R1 use for a packet to 10.1.5.190?",
     options: [
-      "10.0.13.3, using the 10.1.5.0/24 OSPF route",
+      "10.0.13.2, using the 10.1.5.0/24 OSPF route",
       "10.0.12.2, using the 10.1.0.0/16 OSPF route",
-      "10.0.14.4, using the 10.1.5.128/26 static route",
+      "10.0.14.2, using the 10.1.5.128/26 static route",
       "203.0.113.1, using the default route",
     ],
     correct: [2],
@@ -621,14 +621,14 @@ R1#`,
     exhibit: `R1#show ip ospf neighbor
 
 Neighbor ID     Pri   State           Dead Time   Address         Interface
-10.255.0.2        1   EXSTART/DR      00:00:35    10.0.12.2       GigabitEthernet0/0/1
+10.255.0.2        1   EXCHANGE/DR     00:00:35    10.0.12.2       GigabitEthernet0/0/1
 R1#show interfaces GigabitEthernet0/0/1 | include MTU
   MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec,
 
 R2#show ip ospf neighbor
 
 Neighbor ID     Pri   State           Dead Time   Address         Interface
-10.255.0.1        1   EXCHANGE/BDR    00:00:38    10.0.12.1       GigabitEthernet0/0/1
+10.255.0.1        1   EXSTART/BDR     00:00:38    10.0.12.1       GigabitEthernet0/0/1
 R2#show interfaces GigabitEthernet0/0/1 | include MTU
   MTU 1400 bytes, BW 1000000 Kbit/sec, DLY 10 usec,`,
     question: "The adjacency between R1 and R2 never reaches FULL. What is the cause?",
@@ -891,7 +891,8 @@ Configured MAC Addresses   : 0
 Sticky MAC Addresses       : 1
 Last Source Address:Vlan   : 0050.7966.6802:20
 Security Violation Count   : 37`,
-    question: "Which two statements describe Gi1/0/7? (Choose two.)",
+    question:
+      "The sticky MAC on Gi1/0/7 belongs to the user's PC. A second device, 0050.7966.6802, was connected through a small hub. Which two statements describe Gi1/0/7? (Choose two.)",
     options: [
       "The port still forwards traffic from its sticky MAC address",
       "The port is err-disabled and must be bounced",
